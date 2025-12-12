@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Editar Entrenamiento - F.A.S Líder</title>
+    <link rel="shortcut icon" href="/images/Logo.png" type="image/x-icon" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      .footer-content {
+        flex-direction: column;
+      }
+
+      @media (min-width: 576px) {
+        .footer-content {
+          flex-direction: row;
+        }
+      }
+
+      @media (max-width: 767.98px) {
+        .sidebar {
+          border-right: none !important;
+          border-bottom: 1px solid #dee2e6;
+          padding-bottom: 1rem;
+          margin-bottom: 1rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="d-flex flex-column min-vh-100">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+      <div class="container-fluid">
+        <a
+          th:href="@{/lider/dashboard}"
+          class="d-flex align-items-center text-white text-decoration-none"
+        >
+          <img src="/images/Logo.png" alt="Logo" width="60" class="me-2" />
+          <span class="fs-3">F.A.S</span>
+        </a>
+
+        <div class="ms-auto d-flex align-items-center">
+          <a
+            th:href="@{/lider/perfil/modificar}"
+            class="nav-link text-white me-3"
+            >Modificar Perfil</a
+          >
+          <form method="POST" th:action="@{/logout}" class="d-inline">
+            <button type="submit" class="btn btn-outline-light btn-sm">
+              Cerrar Sesión
+            </button>
+          </form>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container-fluid flex-grow-1">
+      <div class="row">
+        <!-- Sidebar -->
+        <aside class="col-md-3 col-lg-2 sidebar bg-light p-3 shadow-sm">
+          <h5 class="text-primary mb-3">Torneos</h5>
+          <div class="list-group">
+            <a
+              th:href="@{/lider/dashboard}"
+              class="list-group-item list-group-item-action"
+              >Inicio</a
+            >
+            <a
+              th:href="@{/entrenamientos/listar}"
+              class="list-group-item list-group-item-action active"
+              >Entrenamientos</a
+            >
+            <a
+              th:href="@{/torneos/lider}"
+              class="list-group-item list-group-item-action"
+              >Torneos</a
+            >
+            <a
+              th:href="@{/categorias/lider}"
+              class="list-group-item list-group-item-action"
+              >Categorías</a
+            >
+            <a
+              th:href="@{/canchas/lider}"
+              class="list-group-item list-group-item-action"
+              >Canchas</a
+            >
+            <a
+              th:href="@{/jugadores/lider}"
+              class="list-group-item list-group-item-action"
+              >Jugadores</a
+            >
+          </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="col-md-9 col-lg-10 p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2>
+              <i class="fas fa-edit text-primary"></i> Editar Entrenamiento
+            </h2>
+            <a
+              th:href="@{/entrenamientos/listar}"
+              class="btn btn-outline-secondary"
+            >
+              <i class="fas fa-arrow-left"></i> Volver
+            </a>
+          </div>
+
+          <!-- Alert for Warning -->
+          <div
+            th:if="${warning}"
+            class="alert alert-warning alert-dismissible fade show"
+            role="alert"
+          >
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            <span th:text="${warning}">Warning</span>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="alert"
+              aria-label="Close"
+            ></button>
+          </div>
+
+          <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+              <form
+                th:action="@{'/entrenamientos/editar/' + ${entrenamiento.id}}"
+                th:object="${entrenamiento}"
+                method="post"
+                novalidate
+              >
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="fecha" class="form-label fw-bold">Fecha</label>
+                    <input
+                      type="date"
+                      class="form-control"
+                      th:classappend="${#fields.hasErrors('fecha')} ? 'is-invalid'"
+                      id="fecha"
+                      th:field="*{fecha}"
+                    />
+                    <div
+                      class="invalid-feedback"
+                      th:if="${#fields.hasErrors('fecha')}"
+                      th:errors="*{fecha}"
+                    >
+                      Error
+                    </div>
+                  </div>
+                  <div class="col-md-3">
+                    <label for="horaInicio" class="form-label fw-bold"
+                      >Hora Inicio</label
+                    >
+                    <input
+                      type="time"
+                      class="form-control"
+                      th:classappend="${#fields.hasErrors('horaInicio')} ? 'is-invalid'"
+                      id="horaInicio"
+                      th:field="*{horaInicio}"
+                    />
+                    <div
+                      class="invalid-feedback"
+                      th:if="${#fields.hasErrors('horaInicio')}"
+                      th:errors="*{horaInicio}"
+                    >
+                      Error
+                    </div>
+                  </div>
+                  <div class="col-md-3">
+                    <label for="horaFin" class="form-label fw-bold"
+                      >Hora Fin</label
+                    >
+                    <input
+                      type="time"
+                      class="form-control"
+                      th:classappend="${#fields.hasErrors('horaFin')} ? 'is-invalid'"
+                      id="horaFin"
+                      th:field="*{horaFin}"
+                    />
+                    <div
+                      class="invalid-feedback"
+                      th:if="${#fields.hasErrors('horaFin')}"
+                      th:errors="*{horaFin}"
+                    >
+                      Error
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="titulo" class="form-label fw-bold"
+                      >Título</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      th:classappend="${#fields.hasErrors('titulo')} ? 'is-invalid'"
+                      id="titulo"
+                      th:field="*{titulo}"
+                    />
+                    <div
+                      class="invalid-feedback"
+                      th:if="${#fields.hasErrors('titulo')}"
+                      th:errors="*{titulo}"
+                    >
+                      Error
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="descripcion" class="form-label fw-bold"
+                      >Descripción</label
+                    >
+                    <textarea
+                      class="form-control"
+                      th:classappend="${#fields.hasErrors('descripcion')} ? 'is-invalid'"
+                      id="descripcion"
+                      th:field="*{descripcion}"
+                      rows="3"
+                    ></textarea>
+                    <div
+                      class="invalid-feedback"
+                      th:if="${#fields.hasErrors('descripcion')}"
+                      th:errors="*{descripcion}"
+                    >
+                      Error
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="categoria" class="form-label fw-bold"
+                      >Categoría</label
+                    >
+                    <select
+                      class="form-select"
+                      th:classappend="${#fields.hasErrors('idCategoria')} ? 'is-invalid'"
+                      id="categoria"
+                      th:field="*{idCategoria}"
+                    >
+                      <option value="" selected disabled>Seleccione...</option>
+                      <option
+                        th:each="cat : ${categorias}"
+                        th:value="${cat.idCategoria}"
+                        th:text="${cat.nombre}"
+                        th:selected="${cat.idCategoria == entrenamiento.idCategoria}"
+                      ></option>
+                    </select>
+                    <div
+                      class="invalid-feedback"
+                      th:if="${#fields.hasErrors('idCategoria')}"
+                      th:errors="*{idCategoria}"
+                    >
+                      Error
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="ubicacion" class="form-label fw-bold"
+                      >Ubicación</label
+                    >
+                    <select
+                      class="form-select"
+                      th:classappend="${#fields.hasErrors('idUbicacion')} ? 'is-invalid'"
+                      id="ubicacion"
+                      th:field="*{idUbicacion}"
+                    >
+                      <option value="" selected disabled>Seleccione...</option>
+                      <option
+                        th:each="u : ${ubicaciones}"
+                        th:value="${u.idUbicacion}"
+                        th:text="${u.barrio} + ' - ' + ${u.localidad}"
+                        th:selected="${u.idUbicacion == entrenamiento.idUbicacion}"
+                      ></option>
+                    </select>
+                    <div
+                      class="invalid-feedback"
+                      th:if="${#fields.hasErrors('idUbicacion')}"
+                      th:errors="*{idUbicacion}"
+                    >
+                      Error
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="lugar" class="form-label fw-bold">Lugar</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      th:classappend="${#fields.hasErrors('lugar')} ? 'is-invalid'"
+                      id="lugar"
+                      th:field="*{lugar}"
+                    />
+                    <div
+                      class="invalid-feedback"
+                      th:if="${#fields.hasErrors('lugar')}"
+                      th:errors="*{lugar}"
+                    >
+                      Error
+                    </div>
+                  </div>
+
+                  <div class="col-12 text-end mt-4">
+                    <button type="submit" class="btn btn-primary px-4 fw-bold">
+                      <i class="fas fa-save me-1"></i> Actualizar
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-warning py-3 mt-auto">
+      <div class="container text-center">
+        <div
+          class="d-flex align-items-center justify-content-center footer-content"
+        >
+          <img src="/images/Logo.png" alt="Logo" class="me-2" width="60" />
+          <span class="text-dark"
+            >© Football Association System. Todos los derechos reservados.</span
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

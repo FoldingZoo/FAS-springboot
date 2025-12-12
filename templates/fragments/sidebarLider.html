@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <body>
+    <div
+      th:fragment="sidebar(activeItem)"
+      class="col-12 col-md-3 col-lg-2 sidebar bg-light p-3 border-end"
+    >
+      <h5 class="mb-3 text-primary"><i class="fas fa-bars me-2"></i>Menú</h5>
+      <div class="list-group list-group-flush">
+        <a
+          th:href="@{/lider/dashboard}"
+          class="list-group-item list-group-item-action bg-transparent"
+          th:classappend="${activeItem == 'inicio'} ? 'active fw-bold' : ''"
+        >
+          <i class="fas fa-home me-2"></i>Inicio
+        </a>
+        <a
+          th:href="@{/entrenamientos/listar}"
+          class="list-group-item list-group-item-action bg-transparent"
+          th:classappend="${activeItem == 'entrenamientos'} ? 'active fw-bold' : ''"
+        >
+          <i class="fas fa-dumbbell me-2"></i>Entrenamientos
+        </a>
+        <a
+          th:href="@{/torneos/lider}"
+          class="list-group-item list-group-item-action bg-transparent"
+          th:classappend="${activeItem == 'torneos'} ? 'active fw-bold' : ''"
+        >
+          <i class="fas fa-trophy me-2"></i>Torneos
+        </a>
+        <a
+          th:href="@{/categorias}"
+          class="list-group-item list-group-item-action bg-transparent"
+          th:classappend="${activeItem == 'categorias'} ? 'active fw-bold' : ''"
+        >
+          <i class="fas fa-layer-group me-2"></i>Categorías
+        </a>
+        <a
+          th:href="@{/canchas}"
+          class="list-group-item list-group-item-action bg-transparent"
+          th:classappend="${activeItem == 'canchas'} ? 'active fw-bold' : ''"
+        >
+          <i class="fas fa-futbol me-2"></i>Canchas
+        </a>
+        <a
+          th:href="@{/jugadores}"
+          class="list-group-item list-group-item-action bg-transparent"
+          th:classappend="${activeItem == 'jugadores'} ? 'active fw-bold' : ''"
+        >
+          <i class="fas fa-users me-2"></i>Jugadores
+        </a>
+      </div>
+    </div>
+  </body>
+</html>
